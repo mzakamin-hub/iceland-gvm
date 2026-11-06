@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 974e73e044cc150764f1a8f813c9795f286dac00 Mon Sep 17 00:00:00 2001
 From: mzak <mzak.amin@gmail.com>
 Date: Sun, 25 Oct 2026 14:09:47 +0300
-Subject: [PATCH 17/30] gpu_display: iceland gvm: GVM-CONFIGURE and GVM-TOUCH
+Subject: [PATCH 17/32] gpu_display: iceland gvm: GVM-CONFIGURE and GVM-TOUCH
  diagnostics (VIN analysis)
 
 Every xdg_toplevel configure is logged (size, fullscreen, viewport present); with CROSVM_GVM_INPUT_LOG=1 the first
@@ -47,6 +47,3 @@ index 6756295..627ff65 100644
  	if (!surface || !surface->viewport)
  		return;
  	if (fullscreen && width > 0 && height > 0) {
--- 
-2.43.0
-

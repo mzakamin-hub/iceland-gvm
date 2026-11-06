@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From cf454eff3b8d291f42f180d9d93c13867053005c Mon Sep 17 00:00:00 2001
 From: mzak <mzak.amin@gmail.com>
 Date: Mon, 26 Oct 2026 10:47:56 +0300
-Subject: [PATCH 27/30] droidvm-shim + gunyah: iceland gvm: shim linked at its
+Subject: [PATCH 27/32] droidvm-shim + gunyah: iceland gvm: shim linked at its
  load address, SHIM[n] step markers, GVM-PAGE-FAULT (pvm49)
 
 pvm49 (0.3-49): crosvm logged "unknown gh exit reason: 3" (GUNYAH_VCPU_EXIT_PAGE_FAULT) right after the shim's
@@ -398,6 +398,3 @@ index dee3b2d..843ab19 100644
  
  /// The most parcels one window may be shared as. A window is one parcel unless something forces
  /// it to be split, so this is headroom rather than a target: every parcel costs one of the 1024
--- 
-2.43.0
-

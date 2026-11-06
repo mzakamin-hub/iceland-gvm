@@ -1,0 +1,46 @@
+From 1b66e76b1eec836c8c396e7c43c4087ddd70a132 Mon Sep 17 00:00:00 2001
+From: mzak <mzak.amin@gmail.com>
+Date: Sat, 31 Oct 2026 00:02:53 +0200
+Subject: [PATCH 31/32] gunyah: iceland gvm: the ioeventfd datamatch flag is a
+ mask, not a bit number (DroidVM cb17c72e3)
+
+GH_IOEVENTFD_DATAMATCH is (1 << 0); shifting by it set a reserved flag
+and every datamatch ioeventfd failed with EINVAL. virtio-mmio QueueNotify
+needs datamatch ioevents (one per queue at one address).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Signed-off-by: mzak <mzak.amin@gmail.com>
+(cherry picked from commit ae0f39163c7d85d9718a488b83034d4b361fe537)
+---
+ CREDITS                      | 3 +++
+ hypervisor/src/gunyah/mod.rs | 6 +++++-
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/CREDITS b/CREDITS
+index c50f3a4..25c8975 100644
+--- a/CREDITS
++++ b/CREDITS
+@@ -25,3 +25,6 @@ Upstream crosvm files stay under their BSD-3-Clause license (LICENSE).
+   (aarch64/src/lib.rs layout + load_shim / init_handoff, hypervisor/src/gunyah/mod.rs window share + watch_shim,
+   vm_memory SharedGuestRam / ShimHandoff, the cmdline flag) follows DroidVM's design and is re-plumbed onto our
+   host kernel's GH_VM_PROTECTED_SHARE (patch 0008) instead of DroidVM's out-of-tree share module.
++- DroidVM crosvm cb17c72e3 (HuJK, 21 Oct 2026, branch wip/hackintosh; same change 5f9066be7 on macOS): the Gunyah
++  ioeventfd datamatch flag (hypervisor/src/gunyah/mod.rs). A one-line fix of an upstream file, so BSD-3-Clause
++  like the file (DroidVM LICENSING.md: a patched upstream file stays an upstream file).
+diff --git a/hypervisor/src/gunyah/mod.rs b/hypervisor/src/gunyah/mod.rs
+index f835b42..41eaaf9 100644
+--- a/hypervisor/src/gunyah/mod.rs
++++ b/hypervisor/src/gunyah/mod.rs
+@@ -1107,7 +1107,11 @@ impl Vm for GunyahVm {
+ 
+         let mut flags = 0;
+         if do_datamatch {
+-            flags |= 1 << GH_IOEVENTFD_DATAMATCH;
++            // GH_IOEVENTFD_DATAMATCH is the flag mask (1 << 0), as in the UAPI's
++            // GH_IOEVENTFD_FLAGS_DATAMATCH, not a bit number: shifting it set a reserved
++            // flag and the kernel refused every datamatch ioeventfd with EINVAL.
++            // Fix from DroidVM crosvm cb17c72e3 (HuJK), see CREDITS.
++            flags |= GH_IOEVENTFD_DATAMATCH;
+         }
+ 
+         let maddr = if let IoEventAddress::Mmio(maddr) = addr {

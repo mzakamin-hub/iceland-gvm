@@ -25,3 +25,6 @@ Upstream crosvm files stay under their BSD-3-Clause license (LICENSE).
   (aarch64/src/lib.rs layout + load_shim / init_handoff, hypervisor/src/gunyah/mod.rs window share + watch_shim,
   vm_memory SharedGuestRam / ShimHandoff, the cmdline flag) follows DroidVM's design and is re-plumbed onto our
   host kernel's GH_VM_PROTECTED_SHARE (patch 0008) instead of DroidVM's out-of-tree share module.
+- DroidVM crosvm cb17c72e3 (HuJK, 21 Oct 2026, branch wip/hackintosh; same change 5f9066be7 on macOS): the Gunyah
+  ioeventfd datamatch flag (hypervisor/src/gunyah/mod.rs). A one-line fix of an upstream file, so BSD-3-Clause
+  like the file (DroidVM LICENSING.md: a patched upstream file stays an upstream file).

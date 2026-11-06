@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 7a15a1420d6902090150e84e7dcaebf11b0f127c Mon Sep 17 00:00:00 2001
 From: mzak <mzak.amin@gmail.com>
 Date: Sun, 25 Oct 2026 18:24:24 +0300
-Subject: [PATCH 21/30] gunyah + aarch64: iceland gvm:
+Subject: [PATCH 21/32] gunyah + aarch64: iceland gvm:
  --protected-vm-pseudo-unprotected, the opt-in shared memory mode (after
  DroidVM)
 
@@ -829,6 +829,3 @@ index 93c2cce..4b1bcaf 100644
      #[cfg(target_arch = "aarch64")]
      StaticSwiotlbRegion,
  }
--- 
-2.43.0
-

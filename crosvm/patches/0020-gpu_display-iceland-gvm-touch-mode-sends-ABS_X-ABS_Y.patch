@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From e86c7f920990623d72427406e7d16e6d522cdc2d Mon Sep 17 00:00:00 2001
 From: mzak <mzak.amin@gmail.com>
 Date: Sun, 25 Oct 2026 18:24:24 +0300
-Subject: [PATCH 20/30] gpu_display: iceland gvm: touch mode sends ABS_X /
+Subject: [PATCH 20/32] gpu_display: iceland gvm: touch mode sends ABS_X /
  ABS_Y for the first contact
 
 The multitouch device advertises ABS_X / ABS_Y but only MT positions were sent, so single-touch readers in the
@@ -73,6 +73,3 @@ index a070d88..611e585 100644
                      virtio_input_event::touch(true),
                  ];
                  Some(GpuDisplayEvents {
--- 
-2.43.0
-

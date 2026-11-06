@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From c0ff350798f49e0e55e94c04089613cdba21e29d Mon Sep 17 00:00:00 2001
 From: mzak <mzak.amin@gmail.com>
 Date: Mon, 26 Oct 2026 01:56:47 +0300
-Subject: [PATCH 25/30] droidvm-shim: iceland gvm: RM node lookup by the
+Subject: [PATCH 25/32] droidvm-shim: iceland gvm: RM node lookup by the
  Qualcomm compatibles too, /hypervisor dump on failure (p7)
 
 p7 (q90t4, 0.3-41): the cache clean did not change it; the shim still found no gunyah-resource-manager node (walk
@@ -273,7 +273,4 @@ zaUiPx)iiSsbaNP=e8X)3e8!(Z>I4Yy2E+X4?l3Xh5W(zRWZFsLje1fADC0QJ$jjA&
 z`c{Q>#eOB`(*wt8VX%vTi?=+Z{9A`_OCGfygF-$QIBbzlAXn^sM(F0F4}`znet%d_
 zDN5Pk0l`gVrzhqay@u2I4tfESXwSP8{s#9(;IHER)8b~6qA>L2HwW|^{F;I8@|V~^
 MtE-pE>+ik%Kj6f*>Hq)$
-
--- 
-2.43.0
 

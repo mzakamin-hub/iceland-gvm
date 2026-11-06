@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 07554f770ea098e78147f98e313e23db3890ee55 Mon Sep 17 00:00:00 2001
 From: mzak <mzak.amin@gmail.com>
 Date: Sun, 25 Oct 2026 12:23:35 +0300
-Subject: [PATCH 15/30] gpu_display + main: iceland gvm: --vnc-server, a
+Subject: [PATCH 15/32] gpu_display + main: iceland gvm: --vnc-server, a
  headless VNC display (LibVNCServer bridge ported from DroidVM)
 
 crosvm run --vnc-server [host=ADDR][,port=N][,password-file=PATH] (feature vnc, links libvncserver):
@@ -2165,6 +2165,3 @@ index 6b109db..09e866f 100644
      for dev in event_devices {
          display
              .import_event_device(dev)
--- 
-2.43.0
-

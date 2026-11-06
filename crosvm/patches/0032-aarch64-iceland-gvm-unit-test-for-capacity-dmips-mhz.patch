@@ -1,0 +1,90 @@
+From 0b30d4723f34a43272fa107ff205d2ef6a725152 Mon Sep 17 00:00:00 2001
+From: mzak <mzak.amin@gmail.com>
+Date: Sat, 31 Oct 2026 15:33:28 +0200
+Subject: [PATCH 32/32] aarch64: iceland gvm: unit test for capacity-dmips-mhz
+ and /cpus/cpu-map in the guest FDT
+
+--cpu-capacity and --cpu-cluster go through the same create_cpu_nodes() for every
+hypervisor, Gunyah included. The edk2-gunyah ACPI firmware reads both (MADT
+efficiency class, PPTT), so pin the device tree they produce: one capacity
+property per cpu node, one cpu-map cluster per --cpu-cluster with core phandles
+in vCPU order, and nothing at all without the options. CROSVM_TEST_DTB_OUT=file
+writes the 4-vCPU blob for an offline dtc look.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Signed-off-by: mzak <mzak.amin@gmail.com>
+---
+ aarch64/src/fdt.rs | 62 ++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+
+diff --git a/aarch64/src/fdt.rs b/aarch64/src/fdt.rs
+index 5751d0e..fc308fa 100644
+--- a/aarch64/src/fdt.rs
++++ b/aarch64/src/fdt.rs
+@@ -974,4 +974,66 @@ mod tests {
+         let symbols = fdt.get_node("/__symbols__").unwrap();
+         assert_eq!(symbols.get_prop::<String>(TEST_SYMBOL).unwrap(), TEST_PATH);
+     }
++
++    // iceland gvm: `--cpu-capacity` and `--cpu-cluster` reach the device tree that the
++    // edk2-gunyah ACPI firmware turns into the MADT efficiency classes and the PPTT
++    // (capacity-dmips-mhz per cpu node, /cpus/cpu-map with one level of clusters).
++    #[test]
++    fn cpu_nodes_capacity_and_cpu_map() {
++        let capacity: BTreeMap<usize, u32> = [(0, 799), (1, 799), (2, 1024), (3, 1024)].into();
++        let empty = BTreeMap::new();
++        let vcpu_properties = arch::derive_vcpu_properties(
++            4, &capacity, &empty, &BTreeMap::new(), &empty, &empty, &BTreeMap::new(),
++        );
++        let clusters = vec![CpuSet::new([0, 1]), CpuSet::new([2, 3])];
++        let mut fdt = Fdt::new(&[]);
++        create_cpu_nodes(
++            &mut fdt,
++            4,
++            &|n| Some(n as u64),
++            clusters,
++            &vcpu_properties,
++        )
++        .unwrap();
++
++        for (vcpu, cap) in [(0u32, 799u32), (1, 799), (2, 1024), (3, 1024)] {
++            let cpu = fdt.get_node(format!("/cpus/cpu@{vcpu:x}").as_str()).unwrap();
++            assert_eq!(cpu.get_prop::<u32>("capacity-dmips-mhz").unwrap(), cap);
++            assert_eq!(cpu.get_prop::<u32>("phandle").unwrap(), PHANDLE_CPU0 + vcpu);
++        }
++        for (cluster, core, vcpu) in [(0, 0, 0u32), (0, 1, 1), (1, 0, 2), (1, 1, 3)] {
++            let core = fdt
++                .get_node(format!("/cpus/cpu-map/cluster{cluster}/core{core}").as_str())
++                .unwrap();
++            assert_eq!(core.get_prop::<u32>("cpu").unwrap(), PHANDLE_CPU0 + vcpu);
++        }
++        assert!(fdt.get_node("/cpus/cpu-map/cluster2").is_none());
++
++        // Without the options: no capacity property and no cpu-map (today's flat topology).
++        let props = arch::derive_vcpu_properties(
++            2, &empty, &empty, &BTreeMap::new(), &empty, &empty, &BTreeMap::new(),
++        );
++        let mut fdt = Fdt::new(&[]);
++        create_cpu_nodes(&mut fdt, 2, &|n| Some(n as u64), Vec::new(), &props).unwrap();
++        assert!(fdt
++            .get_node("/cpus/cpu@0")
++            .unwrap()
++            .get_prop::<u32>("capacity-dmips-mhz")
++            .is_none());
++        assert!(fdt.get_node("/cpus/cpu-map").is_none());
++
++        // The blob for an offline look (dtc -I dtb) when CROSVM_TEST_DTB_OUT names a file.
++        if let Ok(out) = std::env::var("CROSVM_TEST_DTB_OUT") {
++            let mut fdt = Fdt::new(&[]);
++            create_cpu_nodes(
++                &mut fdt,
++                4,
++                &|n| Some(n as u64),
++                vec![CpuSet::new([0, 1]), CpuSet::new([2, 3])],
++                &vcpu_properties,
++            )
++            .unwrap();
++            std::fs::write(out, fdt.finish().unwrap()).unwrap();
++        }
++    }
+ }

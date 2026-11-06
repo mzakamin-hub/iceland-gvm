@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 7d9f5e8fb19ed5976b45440f1c69f08f460904b8 Mon Sep 17 00:00:00 2001
 From: mzak <mzak.amin@gmail.com>
 Date: Sun, 25 Oct 2026 11:18:16 +0300
-Subject: [PATCH 14/30] gpu_display: iceland gvm: fullscreen scales the guest
+Subject: [PATCH 14/32] gpu_display: iceland gvm: fullscreen scales the guest
  display to the output, input mapped per axis
 
 - toplevel configure: in the fullscreen state the viewport destination becomes the compositor's size (the guest
@@ -191,6 +191,3 @@ index 1755aab..6756295 100644
  		/* iceland gvm (0.2-6): CROSVM_GVM_FULLSCREEN=1 opens the window fullscreen, on the output named
  		 * or numbered (0-based, binding order) by CROSVM_GVM_OUTPUT; unknown or unset = the compositor's choice */
  		const char *fs = getenv("CROSVM_GVM_FULLSCREEN");
--- 
-2.43.0
-

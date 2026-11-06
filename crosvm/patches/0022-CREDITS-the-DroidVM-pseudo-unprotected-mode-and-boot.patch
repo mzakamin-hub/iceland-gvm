@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From ff73294637faaa3104c64ff24e4afeedd9fffaa0 Mon Sep 17 00:00:00 2001
 From: mzak <mzak.amin@gmail.com>
 Date: Sun, 25 Oct 2026 18:24:40 +0300
-Subject: [PATCH 22/30] CREDITS: the DroidVM pseudo-unprotected mode and boot
+Subject: [PATCH 22/32] CREDITS: the DroidVM pseudo-unprotected mode and boot
  shim
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
@@ -24,6 +24,3 @@ index 79ccf8b..c50f3a4 100644
 +  (aarch64/src/lib.rs layout + load_shim / init_handoff, hypervisor/src/gunyah/mod.rs window share + watch_shim,
 +  vm_memory SharedGuestRam / ShimHandoff, the cmdline flag) follows DroidVM's design and is re-plumbed onto our
 +  host kernel's GH_VM_PROTECTED_SHARE (patch 0008) instead of DroidVM's out-of-tree share module.
--- 
-2.43.0
-

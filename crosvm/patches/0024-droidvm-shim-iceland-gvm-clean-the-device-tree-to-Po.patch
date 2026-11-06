@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From b191497d6b5e7329909c0f4aa0fc1b76ebbca1db Mon Sep 17 00:00:00 2001
 From: mzak <mzak.amin@gmail.com>
 Date: Sun, 25 Oct 2026 22:22:46 +0300
-Subject: [PATCH 24/30] droidvm-shim: iceland gvm: clean the device tree to PoC
+Subject: [PATCH 24/32] droidvm-shim: iceland gvm: clean the device tree to PoC
  before parsing it (p6)
 
 The shim runs with the MMU off, so its loads bypass the caches; the resource manager adds its /hypervisor nodes
@@ -239,7 +239,4 @@ zH>e~&208RAn5UsxvYkVlc7>-Fn(LFiHIB?>!`S{M&`|`fU$*t{TO!|q4y3Hu(4nIk
 zd=BRlDIs3RT^y6qVFN1nHvSOBe>&oiv*6oD5Ay}|zx?~8n_eiam2s#}sw(oz{()e6
 zy2v2=E4~EZFDfDAd@!<wCFDi=ui`4=pw_Kh$+u|3)?iu?``Hwm5g>T$3ybs}-a+0B
 RT1sxQL1pO>p|{FD`ag+qn{EIA
-
--- 
-2.43.0
 

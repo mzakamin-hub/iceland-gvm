@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 26475ab126a8d05b31e426d5fd3a90e28af3520a Mon Sep 17 00:00:00 2001
 From: iceland <iceland@localhost>
 Date: Sat, 24 Oct 2026 05:36:10 +0300
-Subject: [PATCH 04/30] gpu_display: iceland gvm: server-side frame on KWin,
+Subject: [PATCH 04/32] gpu_display: iceland gvm: server-side frame on KWin,
  window close reported instead of a hard VM exit
 
 Bind zxdg_decoration_manager_v1 when the compositor offers it (KWin; Mutter
@@ -316,6 +316,3 @@ index 637fd6d..69c2643 100644
  	if ((*self)->xdg_toplevel)
  		xdg_toplevel_destroy((*self)->xdg_toplevel);
  	if ((*self)->xdg_surface)
--- 
-2.43.0
-

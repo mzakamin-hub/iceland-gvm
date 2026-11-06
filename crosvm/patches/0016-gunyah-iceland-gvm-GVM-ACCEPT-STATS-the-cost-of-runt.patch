@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From a8c0d08798132a139d7d7d586242424eb745c276 Mon Sep 17 00:00:00 2001
 From: mzak <mzak.amin@gmail.com>
 Date: Sun, 25 Oct 2026 13:25:43 +0300
-Subject: [PATCH 16/30] gunyah: iceland gvm: GVM-ACCEPT-STATS, the cost of
+Subject: [PATCH 16/32] gunyah: iceland gvm: GVM-ACCEPT-STATS, the cost of
  runtime blob shares
 
 Count, average / maximum duration of runtime_share (SHARE ioctl + guest MEM_ACCEPT) and of the remove path (guest
@@ -96,6 +96,3 @@ index 5e25c4b..6f068ef 100644
          if let Err(e) = res {
              error!("gvm-accept: could not take back {:#x}: {}; the pages stay shared", gpa, e);
              // Keep the mapping alive: the guest may still reach these pages.
--- 
-2.43.0
-

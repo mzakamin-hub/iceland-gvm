@@ -4,7 +4,7 @@
 %global __strip /bin/true
 Name:           iceland-gvm
 Version:        0.3
-Release:        59%{?dist}
+Release:        61%{?dist}
 Summary:        Protected Gunyah virtual machines (crosvm) for the OnePlus Pad 4
 License:        BSD-3-Clause AND GPL-2.0-only AND GPL-2.0-or-later AND BSD-2-Clause-Patent
 ExclusiveArch:  aarch64
@@ -12,7 +12,7 @@ Source0:        gvm-payload.tar
 Requires:       kmod, virglrenderer, libvncserver, libwayland-client, libcap, NetworkManager, dnsmasq, dosfstools, zstd, openssl, polkit
 
 %description
-crosvm (upstream 96e84c3f680e + gvm-v4 GuestAccept, BSD-3-Clause), a guest kernel for protected VMs (restricted DMA pool), gvm.sh, guest tools and a GNOME launcher.
+crosvm (upstream 96e84c3f680e + gvm-v4 GuestAccept, BSD-3-Clause), a guest kernel for protected VMs (restricted DMA pool), firmware and guest tools for the iceland-vms app.
 0.3: the guest module install no longer replaces /lib (V2 fix), root=PARTUUID, clean stop through the guest
 agent on hvc0, make-pristine / reset-disk.
 
@@ -21,16 +21,29 @@ agent on hvc0, make-pristine / reset-disk.
 
 %install
 mkdir -p %{buildroot}/usr/libexec/iceland-gvm %{buildroot}/usr/share/applications %{buildroot}/usr/share/polkit-1/actions
-cp -a gvm/crosvm gvm/gvm.sh gvm/gvm-pngstat.py gvm/gvm-kwinprobe.py gvm/gvm-touchinject.py gvm/gvm-vncprobe.py gvm/gvm-memscan.py gvm/CREDITS-crosvm gvm/firmware gvm/guest %{buildroot}/usr/libexec/iceland-gvm/
-install -m 644 gvm/integ/iceland-gvm-fedora.desktop %{buildroot}/usr/share/applications/
+cp -a gvm/crosvm gvm/gvm-pngstat.py gvm/gvm-kwinprobe.py gvm/gvm-touchinject.py gvm/gvm-vncprobe.py gvm/gvm-memscan.py gvm/CREDITS-crosvm gvm/firmware gvm/guest %{buildroot}/usr/libexec/iceland-gvm/
 install -m 644 gvm/integ/org.iceland.gvm.policy %{buildroot}/usr/share/polkit-1/actions/
 
 %files
 /usr/libexec/iceland-gvm
-/usr/share/applications/iceland-gvm-fedora.desktop
 /usr/share/polkit-1/actions/org.iceland.gvm.policy
 
 %changelog
+* Sat Oct 31 2026 mzak <mzak.amin@gmail.com> - 0.3-61
+- the gvm.sh command-line tool and its "Fedora VM" launcher (iceland-gvm-fedora.desktop) are no longer installed:
+  the iceland-vms app runs every VM (it carries the parts of gvm.sh it needs in its own code)
+
+* Sat Oct 31 2026 mzak <mzak.amin@gmail.com> - 0.3-60
+- crosvm release/0.3-60 (= release/0.3-59 + 2 commits): the Gunyah ioeventfd datamatch flag is the flag mask
+  GH_IOEVENTFD_DATAMATCH, not a bit number; the shifted value set a reserved flag and every datamatch ioeventfd
+  registration failed with EINVAL (fix from DroidVM crosvm cb17c72e3, see CREDITS-crosvm). A unit test pins that
+  --cpu-capacity / --cpu-cluster put capacity-dmips-mhz and /cpus/cpu-map into the guest device tree
+- ECAM firmware (edk2-gunyah-ecam-release.fd / -debug.fd): + edk2 patch 0005 from DroidVM edk2-gunyah 59aca6f
+  (BSD-2-Clause-Patent, see firmware/CREDITS-firmware): the MADT GICC processor power efficiency class is the rank
+  of the cpu's capacity-dmips-mhz (slowest 0); /cpus/cpu-map (one cluster level) becomes a PPTT with the outermost
+  unified cache (CLIDR / CCSIDR) per cluster when it is level 2, per package when level 3 or higher; without a
+  usable cpu-map there is no PPTT, as before
+
 * Mon Oct 26 2026 mzak <mzak.amin@gmail.com> - 0.3-59
 - crosvm release/0.3-59 4766317 (= release/0.3-58 + cherry-pick of parity/kbd-grab e9ef261): the virtio keyboard advertises Super (KEY_LEFTMETA / KEY_RIGHTMETA) and Compose;
   the guest's input core dropped Super because the device did not list it (kit-vm22 K-3: Alt+Tab and Escape reached

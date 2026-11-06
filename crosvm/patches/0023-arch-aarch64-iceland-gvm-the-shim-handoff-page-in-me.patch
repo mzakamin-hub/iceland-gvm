@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 547a020cdd0fb6a5e23fbf5c18018ef54322d552 Mon Sep 17 00:00:00 2001
 From: mzak <mzak.amin@gmail.com>
 Date: Sun, 25 Oct 2026 20:37:25 +0300
-Subject: [PATCH 23/30] arch + aarch64: iceland gvm: the shim handoff page in
+Subject: [PATCH 23/32] arch + aarch64: iceland gvm: the shim handoff page in
  /memory (+ no-map reserved node)
 
 p5 PV-A-2: with the handoff page left out of the guest /memory, the boot shim first read of it took a
@@ -74,6 +74,3 @@ index d75cc76..0a4d373 100644
          })
          .collect();
      regions.sort_by(|a, b| a.guest_addr.cmp(&b.guest_addr));
--- 
-2.43.0
-

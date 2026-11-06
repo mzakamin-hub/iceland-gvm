@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 2f1534d28aa8ea2232c1da5c97f76a24c275a89b Mon Sep 17 00:00:00 2001
 From: mzak <mzak.amin@gmail.com>
 Date: Sun, 25 Oct 2026 16:05:26 +0300
-Subject: [PATCH 18/30] gpu_display: iceland gvm: fullscreen size from the
+Subject: [PATCH 18/32] gpu_display: iceland gvm: fullscreen size from the
  creation roundtrip, touchpad horizontal scroll
 
 - the first xdg configure arrives before the viewport exists and already carries the fullscreen size: keep it and
@@ -90,6 +90,3 @@ index 9af2706..0aabd1c 100644
      #[test]
      fn wheel_notches() {
          let mut m = Mapper::new(Mode::Tablet);
--- 
-2.43.0
-
